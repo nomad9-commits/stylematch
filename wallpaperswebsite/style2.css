@@ -1,0 +1,109 @@
+/* ===================== Reset & Base ===================== */
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; font-family: "Poppins", sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; line-height:1.5; }
+a { text-decoration:none; color: inherit; }
+
+/* ===================== Colors / Variables ===================== */
+:root {
+  --bg-dark: #121212;
+  --bg-light: #fafafa;
+  --text-dark: #eaf6f5;
+  --text-light: #222;
+  --accent: #00ffd5;
+  --accent-2: #00a8ff;
+  --card-bg: rgba(255,255,255,0.03);
+  --card-radius: 12px;
+  --transition: 0.3s;
+}
+
+body.light {
+  background: var(--bg-light);
+  color: var(--text-light);
+}
+
+/* ===================== Body ===================== */
+body {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: backgroundvar(--transition), color var(--transition);
+}
+
+/* ===================== Header / Navbar ===================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  backdrop-filter: blur(6px);
+  background: rgba(0,0,0,0.3);
+  z-index: 1000;
+}
+
+.site-header .logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.nav a {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.nav a:hover { color: var(--accent); transform: translateY(-2px); }
+
+/* ===================== Main / Hero ===================== */
+.main { max-width: 1100px; margin: 40px auto; padding: 0 20px; flex:1; }
+.hero { text-align: center; margin-bottom: 20px; }
+.hero h2 { font-size: 2rem; background: linear-gradient(90deg,var(--accent),var(--accent-2)); }
+.hero p { color: rgba(255,255,255,0.6); margin-top: 8px; }
+
+/* ===================== Gallery ===================== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 16px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: var(--card-radius);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* ===================== Footer ===================== */
+.site-footer {
+  text-align: center;
+  padding: 16px 0;
+  background: rgba(0,0,0,0.3);
+  color: var(--text-dark);
+}
+
+/* ===================== Responsive ===================== */
+@media(max-width:900px){ 
+  .hero h2{ font-size:1.5rem; } 
+  .gallery img{ height:200px; } 
+}
+@media(max-width:720px){
+  .nav{ flex-direction:column; gap:10px; }
+  .hero h2{ font-size:1.25rem; }
+}

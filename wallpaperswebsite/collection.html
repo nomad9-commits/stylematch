@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleMatch — Collections</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Body & Background ===== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #0f1115, #1a1c22);
+  color: #eaf6f5;
+  min-height: 100vh;
+}
+
+/* ===== Header ===== */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  backdrop-filter: blur(6px);
+  background: rgba(0,0,0,0.4);
+  position: sticky;
+  top:0;
+  z-index:1000;
+}
+.site-header .logo {
+  font-weight: 700;
+  font-size: 1.6rem;
+  background: linear-gradient(90deg, #00ffd5, #00a8ff);
+  color: #00ffd5;               /* fallback color */
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.site-header .nav a {
+  margin-left: 20px;
+  font-weight:600;
+  transition: all 0.3s;
+  color: #eaf6f5;
+}
+.site-header .nav a:hover {
+  color: #00ffd5;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  text-align: center;
+  margin: 40px auto 60px auto;
+  padding: 60px 20px;
+  max-width: 900px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.3));
+  backdrop-filter: blur(5px);
+}
+.hero h2 {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, #00ffd5, #00a8ff);
+  color: #00ffd5;               /* fallback color */
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.hero p {
+  color: rgba(234,246,245,0.8);
+  font-size: 1.1rem;
+}
+
+/* ===== Gallery ===== */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 50px;
+}
+.gallery img {
+  width: 180px;          /* smaller images */
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+  animation: float 4s ease-in-out infinite; /* subtle floating */
+}
+.gallery img:hover {
+  transform: scale(1.1) rotate(-2deg);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+/* Floating keyframes */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ===== Pagination ===== */
+.pagination {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.pagination button {
+  padding: 10px 20px;
+  margin: 0 8px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight:600;
+  background: rgba(0,0,0,0.6);
+  color: #eaf6f5;
+  transition: background 0.3s;
+}
+.pagination button:disabled {
+  background: rgba(0,0,0,0.3);
+  cursor: not-allowed;
+}
+.pagination button:hover:not(:disabled) {
+  background: #00ffd5;
+  color: #000;
+}
+
+/* ===== Modal ===== */
+.modal {
+  position: fixed;
+  inset:0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.85);
+  z-index:2000;
+}
+.modal.open { display:flex; }
+.modal-inner { max-width: 90%; width:100%; text-align:center; }
+.modal img {
+  width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+}
+.close {
+  position: absolute;
+  top:20px;
+  right:30px;
+  font-size: 32px;
+  color: #00ffd5;
+  background:none;
+  border:none;
+  cursor:pointer;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  text-align: center;
+  padding: 20px 0;
+  color: rgba(234,246,245,0.8);
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="brand">
+    <a href="index.html" class="logo">StyleMatch</a>
+    <span class="tag">Collections</span>
+  </div>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="collection.html">Collections</a>
+    <a href="anime.html">Anime</a>
+    <a href="login.html">Login</a>
+  </nav>
+  <button class="toggle-btn" aria-label="Toggle dark mode">🌙</button>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <h2>Collections</h2>
+  <p>Explore our curated wallpaper collections.</p>
+</section>
+
+<!-- Gallery -->
+<section class="gallery"></section>
+
+<!-- Pagination -->
+<div class="pagination">
+  <button id="prevBtn" disabled>Previous</button>
+  <button id="nextBtn">Next</button>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-inner">
+    <button class="close" id="modalClose">&times;</button>
+    <img id="modalImg" src="" alt="">
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <p>© <span id="year"></span> StyleMatch — made with ♥</p>
+</footer>
+
+<script>
+// Footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Dark/Light toggle
+const body = document.body;
+const toggleBtn = document.querySelector('.toggle-btn');
+const savedTheme = localStorage.getItem('theme');
+function setTheme(theme){
+  if(theme==='light'){ body.classList.add('light'); toggleBtn.textContent='🌙'; }
+  else{ body.classList.remove('light'); toggleBtn.textContent='☀️'; }
+  localStorage.setItem('theme', theme);
+}
+setTheme(savedTheme || 'dark');
+toggleBtn.addEventListener('click', ()=> setTheme(body.classList.contains('light')?'dark':'light') );
+
+// Collection gallery
+const wallpapers = [
+  { title:'Nature 1', src:'image/1.jpg' },
+  { title:'Nature 2', src:'image/2.png' },
+  { title:'Nature 3', src:'image/3.jpg' },
+  { title:'Nature 4', src:'image/4.jpg' },
+  { title:'Abstract 1', src:'image/5.jpg' },
+  { title:'Abstract 2', src:'image/6.jpg' },
+  { title:'Abstract 3', src:'image/9.jpg' },
+  { title:'Abstract 4', src:'image/10.jpg' }
+];
+
+const galleryEl = document.querySelector('.gallery');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+let currentPage = 1, itemsPerPage = 6;
+let filteredWallpapers = wallpapers.slice();
+
+function renderGallery(){
+  galleryEl.innerHTML='';
+  const start = (currentPage-1)*itemsPerPage;
+  const paginated = filteredWallpapers.slice(start,start+itemsPerPage);
+  paginated.forEach(wp=>{
+    const img = document.createElement('img');
+    img.src=wp.src; img.alt=wp.title; img.title=wp.title;
+    img.addEventListener('click', ()=>openModal(wp.src, wp.title));
+    galleryEl.appendChild(img);
+  });
+  prevBtn.disabled = currentPage===1;
+  nextBtn.disabled = start+itemsPerPage>=filteredWallpapers.length;
+}
+prevBtn.addEventListener('click', ()=>{ currentPage--; renderGallery(); });
+nextBtn.addEventListener('click', ()=>{ currentPage++; renderGallery(); });
+renderGallery();
+
+// Modal
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modalImg');
+const modalClose = document.getElementById('modalClose');
+function openModal(src,title){
+  modalImg.src=src; modalImg.alt=title;
+  modal.classList.add('open');
+}
+modalClose.addEventListener('click', ()=> modal.classList.remove('open'));
+modal.addEventListener('click', e=> { if(e.target===modal) modal.classList.remove('open'); });
+window.addEventListener('keydown', e=> { if(e.key==='Escape') modal.classList.remove('open'); });
+</script>
+</body>
+</html>
